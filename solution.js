@@ -35,3 +35,22 @@ function countFrequency(str) {
     return frequency;
 }
 console.log(countFrequency("banana"));
+
+// 4th Solution;
+function maxFrequencyChar(str) {
+    const frequency = {}
+    let maxChar = "";
+    let maxCharCount = 0;
+
+    for(let i = 0; i < str.length; i++) {
+        const char = str[i];
+        frequency[char] = (frequency[char] || 0) + 1;
+
+        if(maxCharCount < frequency[char]) {
+            maxCharCharCount = frequency[char];
+            maxChar = char;
+        }
+    }
+    return maxChar;
+}
+console.log(maxFrequencyChar("banana"));
