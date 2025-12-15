@@ -30,7 +30,7 @@ console.log(isPalindrome("racecar"));
 function countFrequency(str) {
     const frequency = {}
     for(let i = 0; i < str.length; i++) {
-        frequency[str[i]] = (frequency[str[i]] || 0) + 1
+        frequency[str[i]] = (frequency[str[i]] || 0) + 1;
     }
     return frequency;
 }
@@ -54,3 +54,23 @@ function maxFrequencyChar(str) {
     return maxChar;
 }
 console.log(maxFrequencyChar("banana"));
+
+
+// 5th Solution;
+function areAnagram(str1, str2) {
+    if(str1.length !== str2.length) return false;
+    const frequency = {}
+
+    for(let i = 0; i < str1.length; i++) {
+         frequency[str1[i]] = (frequency[str1[i]] || 0) + 1;
+         }
+    for (let i = 0; i < str2.length; i++) {
+        const char = str2[i];
+        if(!frequency[char]) return false;
+        frequency[char]--;
+    }
+    
+    
+    return true;
+}
+console.log(areAnagram("listen", "silent"));
