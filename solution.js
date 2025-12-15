@@ -10,7 +10,7 @@ function reverseString(str) {
 
 console.log(reverseString("abcd"))
 
-// 2nd Solution
+// 2nd Solution; Time complexity-O(n/2)
 function isPalindrome(str) {
     let leftIndex = 0;
     let rightIndex = str.length - 1;
@@ -24,3 +24,14 @@ function isPalindrome(str) {
     return true;
 }
 console.log(isPalindrome("racecar"));
+
+
+// 3rd Solution; 
+function countFrequency(str) {
+    const frequency = {}
+    for(let i = 0; i < str.length; i++) {
+        frequency[str[i]] = (frequency[str[i]] || 0) + 1
+    }
+    return frequency;
+}
+console.log(countFrequency("banana"));
