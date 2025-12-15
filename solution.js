@@ -63,7 +63,8 @@ function areAnagram(str1, str2) {
 
     for(let i = 0; i < str1.length; i++) {
          frequency[str1[i]] = (frequency[str1[i]] || 0) + 1;
-         }
+    }
+
     for (let i = 0; i < str2.length; i++) {
         const char = str2[i];
         if(!frequency[char]) return false;
@@ -74,3 +75,19 @@ function areAnagram(str1, str2) {
     return true;
 }
 console.log(areAnagram("listen", "silent"));
+
+
+// 6th Solution;
+function findFirstnonRepeatingChar(str) {
+    const frequency = {}
+    for(let i = 0; i < str.length; i++) {
+        frequency[str[i]] = (frequency[str[i]] || 0) + 1;
+    }
+     for(let i = 0; i < str.length; i++) {
+        if (frequency[str[i]] === 1) return [str[i]];
+     }
+
+
+    return null;
+}
+console.log(findFirstnonRepeatingChar("bananbja"));
